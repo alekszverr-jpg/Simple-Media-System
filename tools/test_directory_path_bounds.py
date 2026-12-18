@@ -118,6 +118,13 @@ int main(void) {
  scan(1022,0,'d',"x",0);
  scan(1021,4,'d',"x",1);assert(strlen(g_CWD)==1023);
  scan(1022,4,'d',"x",0);
+ /* The personal UDPFS media root is used on initial entry and root return.
+  * A nested scan and refresh must not append another MEDIA component. */
+ g_CMedia=8;SMS_FileDirInit("");assert(!strcmp(g_CWD,"udpfs:/MEDIA/"));
+ SMS_FileDirInit("Movies");assert(!strcmp(g_CWD,"udpfs:/MEDIA/Movies"));
+ SMS_FileDirInit(sentinel);assert(!strcmp(g_CWD,"udpfs:/MEDIA/Movies/"));
+ SMS_FileDirInit("");assert(!strcmp(g_CWD,"udpfs:/MEDIA/"));
+ g_CMedia=0;SMS_FileDirInit("");assert(!strcmp(g_CWD,"mass0:/"));
  /* Known entry types remain listable at the maximum directory length. */
  entry_mode=FIO_SO_IFREG;emit_entry=1;
  scan(1023,0,'/',sentinel,1);assert(g_pFileList->m_pHead);

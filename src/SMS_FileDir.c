@@ -298,6 +298,11 @@ void SMS_FileDirInit ( char* apPath ) {
 
   strcat (g_CWD, ":" );
 
+  /* Personal shared OPL/UDPFS library: MEDIA is the browser root. Open it
+   * directly, since Windows junctions may be advertised with mode zero.
+   * Only the browser root changes; actual file paths remain udpfs:/MEDIA/.... */
+  if ( g_CMedia == 8 ) strcat ( g_CWD, "/MEDIA" );
+
   if ( g_CMedia == 2 ) {
 
    lFD = fioDopen ( g_CWD );
